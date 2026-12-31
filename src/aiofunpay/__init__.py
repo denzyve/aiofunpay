@@ -16,7 +16,7 @@ from .errors import (
 from .models import *  # noqa: F403
 from .storage import CursorStorage, FileCursorStorage
 
-__version__ = "0.1.0"
+__version__ = "0.1.0b1"
 
 __all__ = [
     "ApiError",

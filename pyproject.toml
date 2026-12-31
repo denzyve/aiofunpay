@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aiofunpay"
-version = "0.1.0"
+version = "0.1.0b1"
 description = "Неофициальный асинхронный клиент официального API FunPay для любых Python-приложений"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "denzyve" }]
 keywords = ["funpay", "asyncio", "api", "marketplace"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Framework :: AsyncIO",
     "Natural Language :: Russian",
     "Programming Language :: Python :: 3",
@@ -35,7 +35,7 @@ dev = ["pytest>=8", "pytest-asyncio>=0.24", "mypy>=1.10"]
 packages = ["src/aiofunpay"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "examples", "README.md", "LICENSE", ".env.example"]
+include = ["/src", "/tests", "/examples", "/README.md", "/LICENSE", "/.env.example"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
