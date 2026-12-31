@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aiofunpay"
+version = "0.1.0"
+description = "Неофициальный асинхронный клиент официального API FunPay для любых Python-приложений"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "denzyve" }]
+keywords = ["funpay", "asyncio", "api", "marketplace"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Natural Language :: Russian",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3"]
+
+[project.optional-dependencies]
+# Нужно только для examples/.
+examples = ["aiogram>=3.4,<4", "python-dotenv>=1.0"]
+# Нужно только для разработки самой библиотеки.
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "mypy>=1.10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aiofunpay"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE", ".env.example"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error::RuntimeWarning"]
+
+[tool.mypy]
+strict = true
+packages = ["aiofunpay"]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]

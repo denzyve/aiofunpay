@@ -1,0 +1,19 @@
+# Секреты: golden_key и токен Telegram-бота
+.env
+.env.*
+!.env.example
+
+# Место в ленте событий
+funpay_cursor.json
+*.cursor.json
+*.cursor.tmp
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
