@@ -25,17 +25,17 @@
 
 ## Установка
 
-Нужен Python 3.11 или новее. Пока библиотеки нет на PyPI, установите её с GitHub
-(для этого нужен [git](https://git-scm.com)):
-
-```
-python -m pip install "aiofunpay @ git+https://github.com/denzyve/aiofunpay"
-```
-
-Когда бета-версия выйдет на PyPI, хватит такой команды. Без `--pre` pip может не найти бета-версию:
+Нужен Python 3.11 или новее.
 
 ```
 python -m pip install --pre aiofunpay
+```
+
+`--pre` разрешает pip ставить бета-версии. Самый свежий код можно установить прямо с GitHub,
+для этого нужен [git](https://git-scm.com):
+
+```
+python -m pip install "aiofunpay @ git+https://github.com/denzyve/aiofunpay"
 ```
 
 ### Где взять golden_key
