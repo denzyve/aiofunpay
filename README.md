@@ -1,5 +1,3 @@
-# aiofunpay
-
 ![Баннер aiofunpay: неофициальная Python-библиотека для API FunPay и пример обработчика события](https://raw.githubusercontent.com/denzyve/aiofunpay/main/docs/assets/banner.png)
 
 [![Тесты](https://github.com/denzyve/aiofunpay/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/denzyve/aiofunpay/actions/workflows/tests.yml)
@@ -18,7 +16,7 @@
 ## Возможности
 
 - 📦 **Заказы:** один или до 100 сразу, со всеми данными.
-- 🔔 **События:** обработчики, как в aiogram, или обычный цикл `async for`.
+- 🔔 **События:** обработчики событий или обычный цикл `async for`.
 - 🔁 **Повторы:** при сбоях сети и сервера библиотека сама ждёт и пробует снова.
 - 🔒 **Секреты:** `golden_key` и cookie не попадают в её ошибки и логи.
 - 🧩 **Типы:** редактор подсказывает поля, код проверен mypy в строгом режиме.
@@ -105,7 +103,7 @@ for uid, order in orders.items():
 
 ![Схема: программа раз в 5 секунд спрашивает Runner, есть ли новое; если да, читает ленту событий и вызывает обработчик](https://raw.githubusercontent.com/denzyve/aiofunpay/main/docs/assets/events.png)
 
-**Обработчики**, как в aiogram:
+**Обработчики событий**:
 
 ```python
 from aiofunpay import EventType
