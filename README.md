@@ -1,9 +1,9 @@
 ![Баннер aiofunpay: неофициальная Python-библиотека для API FunPay и пример обработчика события](https://raw.githubusercontent.com/denzyve/aiofunpay/main/docs/assets/banner.png)
 
-[![Тесты](https://github.com/denzyve/aiofunpay/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/denzyve/aiofunpay/actions/workflows/tests.yml)
+[![Tests](https://github.com/denzyve/aiofunpay/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/denzyve/aiofunpay/actions/workflows/tests.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab)](https://www.python.org/downloads/)
-[![Лицензия MIT](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-2f7d5b)](https://github.com/denzyve/aiofunpay/blob/main/LICENSE)
-![Неофициальная библиотека](https://img.shields.io/badge/%D0%BD%D0%B5%D0%BE%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B5%D1%82%D0%B0-d98200)
+[![License MIT](https://img.shields.io/badge/License-MIT-2f7d5b)](https://github.com/denzyve/aiofunpay/blob/main/LICENSE)
+![Status: unofficial beta](https://img.shields.io/badge/Status-unofficial%20beta-d98200)
 
 Асинхронная Python-библиотека для [официального API FunPay](https://funpay.com/api/openapi).
 Подходит любому приложению: скрипту, веб-сервису, настольной программе, боту.
