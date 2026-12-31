@@ -1,5 +1,12 @@
 # aiofunpay
 
+![Баннер aiofunpay: неофициальная Python-библиотека для API FunPay и пример обработчика события](https://raw.githubusercontent.com/denzyve/aiofunpay/main/docs/assets/banner.png)
+
+[![Тесты](https://github.com/denzyve/aiofunpay/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/denzyve/aiofunpay/actions/workflows/tests.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab)](https://www.python.org/downloads/)
+[![Лицензия MIT](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-2f7d5b)](https://github.com/denzyve/aiofunpay/blob/main/LICENSE)
+![Неофициальная библиотека](https://img.shields.io/badge/%D0%BD%D0%B5%D0%BE%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B5%D1%82%D0%B0-d98200)
+
 Асинхронная Python-библиотека для [официального API FunPay](https://funpay.com/api/openapi).
 Подходит любому приложению: скрипту, веб-сервису, настольной программе, боту.
 
@@ -8,22 +15,15 @@
 >
 > **Это бета-версия.** Возможны ошибки, а названия и параметры ещё могут измениться.
 
-```python
-import asyncio
+## Возможности
 
-from aiofunpay import FunPayClient
+- 📦 **Заказы:** один или до 100 сразу, со всеми данными.
+- 🔔 **События:** обработчики, как в aiogram, или обычный цикл `async for`.
+- 🔁 **Повторы:** при сбоях сети и сервера библиотека сама ждёт и пробует снова.
+- 🔒 **Секреты:** `golden_key` и cookie не попадают в её ошибки и логи.
+- 🧩 **Типы:** редактор подсказывает поля, код проверен mypy в строгом режиме.
 
-
-async def main():
-    async with FunPayClient("ваш golden_key", client_name="MyApp/1.0") as client:
-        account = await client.get_account()
-        print(account.username, account.rating)
-
-
-asyncio.run(main())
-```
-
-`client_name` — название и версия **вашей** программы. FunPay просит указывать их в каждом запросе.
+**Содержание:** [Установка](https://github.com/denzyve/aiofunpay#установка) · [Быстрый старт](https://github.com/denzyve/aiofunpay#быстрый-старт) · [Заказы](https://github.com/denzyve/aiofunpay#заказы) · [События](https://github.com/denzyve/aiofunpay#события) · [Ошибки](https://github.com/denzyve/aiofunpay#ошибки) · [В своём приложении](https://github.com/denzyve/aiofunpay#в-своём-приложении) · [Полезно знать](https://github.com/denzyve/aiofunpay#полезно-знать)
 
 ## Установка
 
@@ -44,8 +44,33 @@ py -m venv .venv
 откройте Application (в Firefox — «Хранилище») → Cookies → `https://funpay.com`
 и скопируйте значение `golden_key`.
 
-**Кто знает golden_key, тот управляет вашим аккаунтом.** Не оставляйте его в коде и никому
-не отправляйте. Скопируйте `.env.example` в `.env` и впишите ключ туда: этот файл исключён из git.
+> ⚠️ **Кто знает golden_key, тот управляет вашим аккаунтом.** Не оставляйте его в коде и никому
+> не отправляйте. Скопируйте [.env.example](https://github.com/denzyve/aiofunpay/blob/main/.env.example) в `.env` и впишите ключ туда:
+> этот файл исключён из git.
+
+## Быстрый старт
+
+```python
+import asyncio
+
+from aiofunpay import FunPayClient
+
+
+async def main():
+    async with FunPayClient("ваш golden_key", client_name="MyApp/1.0") as client:
+        account = await client.get_account()
+        print(account.username, account.rating)
+
+
+asyncio.run(main())
+```
+
+`client_name` — название и версия **вашей** программы. FunPay просит указывать их в каждом запросе.
+
+Так выглядит работа готовых примеров [quickstart.py](https://github.com/denzyve/aiofunpay/blob/main/examples/quickstart.py)
+и [aiogram_bot.py](https://github.com/denzyve/aiofunpay/blob/main/examples/aiogram_bot.py):
+
+![Иллюстрация с вымышленными данными: quickstart.py печатает оплаченный заказ в терминале, aiogram_bot.py присылает сообщение о нём в Telegram](https://raw.githubusercontent.com/denzyve/aiofunpay/main/docs/assets/demo.png)
 
 ## Заказы
 
@@ -75,6 +100,8 @@ for uid, order in orders.items():
 
 Библиотека сообщает, когда заказ оплатили, закрыли, вернули или открыли снова.
 Получать события можно двумя способами, выберите удобный.
+
+![Схема: программа раз в 5 секунд спрашивает Runner, есть ли новое; если да, читает ленту событий и вызывает обработчик](https://raw.githubusercontent.com/denzyve/aiofunpay/main/docs/assets/events.png)
 
 **Обработчики**, как в aiogram:
 
@@ -130,6 +157,9 @@ await client.start_polling(resume=True)
 с него. То же умеет `listen_events(resume=True)`. Место сохраняется после обработки, поэтому
 после сбоя несколько последних событий могут прийти снова.
 
+<details>
+<summary>Где хранится место в ленте и что учесть</summary>
+
 Файл с этим местом лежит в папке `aiofunpay` внутри стандартной папки данных пользователя:
 
 | Система | Папка |
@@ -149,6 +179,8 @@ await client.start_polling(resume=True)
 Опытным пользователям: своё хранилище, например базу данных, можно передать в `storage`.
 Нужны два метода, они описаны в `CursorStorage`. Готовый `FileCursorStorage("путь")` пишет
 в выбранный файл. Отдельную страницу ленты возвращает `get_events(after)`.
+
+</details>
 
 ## Ошибки
 
@@ -193,13 +225,13 @@ async with asyncio.timeout(40):
 Если `async with` неудобен, например в веб-сервисе, вызовите `await client.open()` при запуске
 и `await client.close()` при завершении. Закрытие само остановит чтение событий.
 
-Примеры в папке [examples](examples) берут ключи из `.env`:
+Примеры в папке [examples](https://github.com/denzyve/aiofunpay/tree/main/examples) берут ключи из `.env`:
 
 | Файл | Что показывает |
 |---|---|
-| [quickstart.py](examples/quickstart.py) | аккаунт и новые события |
-| [background_worker.py](examples/background_worker.py) | события в фоне обычного приложения |
-| [aiogram_bot.py](examples/aiogram_bot.py) | Telegram-бот сообщает о продажах |
+| [quickstart.py](https://github.com/denzyve/aiofunpay/blob/main/examples/quickstart.py) | аккаунт и новые события |
+| [background_worker.py](https://github.com/denzyve/aiofunpay/blob/main/examples/background_worker.py) | события в фоне обычного приложения |
+| [aiogram_bot.py](https://github.com/denzyve/aiofunpay/blob/main/examples/aiogram_bot.py) | Telegram-бот сообщает о продажах |
 
 ```powershell
 .\.venv\Scripts\python.exe examples\quickstart.py
@@ -220,6 +252,9 @@ async with asyncio.timeout(40):
 
 ## Как устроено внутри
 
+<details>
+<summary>Файлы и решения</summary>
+
 | Файл | За что отвечает |
 |---|---|
 | `client.py` | `FunPayClient`: всё, что вы вызываете |
@@ -237,6 +272,8 @@ async with asyncio.timeout(40):
 - **Почему запросы идут по одному.** Так пауза после ошибки действует на все запросы сразу,
   а cookie всегда свежие.
 
+</details>
+
 ## Разработка
 
 ```powershell
@@ -251,4 +288,4 @@ async with asyncio.timeout(40):
 
 ## Лицензия
 
-[MIT](LICENSE)
+[MIT](https://github.com/denzyve/aiofunpay/blob/main/LICENSE)
