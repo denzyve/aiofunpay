@@ -21,6 +21,10 @@ classifiers = [
 ]
 dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3"]
 
+[project.urls]
+Repository = "https://github.com/denzyve/aiofunpay"
+Issues = "https://github.com/denzyve/aiofunpay/issues"
+
 [project.optional-dependencies]
 # Нужно только для examples/.
 examples = ["aiogram>=3.4,<4", "python-dotenv>=1.0"]
