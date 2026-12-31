@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.card { height: 577px; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 84px; font-weight: 700; letter-spacing: -3px; line-height: 1; }
+h1 b { color: var(--sun); font-weight: 700; }
+.mark { font-size: 24px; font-weight: 600; color: var(--panel); background: var(--sun); border-radius: 10px; padding: 9px 16px; }
+p { font-size: 28px; line-height: 1.4; margin: 22px 0 30px; color: var(--cream); }
+pre { font-size: 24px; line-height: 1.55; }
+i { font-style: normal; color: var(--coral); } u { text-decoration: none; color: var(--sun); } s { text-decoration: none; color: var(--mint); }
+</style>
+<div class="card">
+<div class="top"><h1><b>aio</b>funpay</h1><span class="mark">неофициальная</span></div>
+<p>API FunPay для Python: заказы и события<br>в несколько строк кода</p>
+<div class="panel"><pre><u>@client.on_event</u>(EventType.ORDER_PAID)
+<i>async def</i> <u>on_paid</u>(event):
+    order = <i>await</i> client.get_order(event.order.order_uid)
+    print(<s>"Оплачен:"</s>, order.description)
+
+<i>await</i> client.start_polling()</pre></div>
+</div></html>

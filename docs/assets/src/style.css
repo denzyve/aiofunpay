@@ -1,0 +1,8 @@
+/* Общий вид картинок README. Шрифт Cascadia (лицензия SIL OFL). */
+* { box-sizing: border-box; margin: 0; }
+:root { --deep: #0f3a3a; --panel: #0a2929; --line: #2a5f5d; --cream: #fff4df; --soft: #a9cbc5; --sun: #ffbe3d; --coral: #ff8a70; --mint: #8fe3c4; }
+html, body { background: transparent; }
+body { width: 960px; font-family: "Cascadia Code", "Cascadia Mono", monospace; font-variant-ligatures: none; color: var(--cream); }
+.card { width: 960px; background: var(--deep); border-radius: 28px; padding: 44px; overflow: hidden; }
+.panel { background: var(--panel); border-radius: 18px; padding: 26px 28px; }
+pre { font: inherit; white-space: pre; }

@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+.card { height: 600px; position: relative; padding: 0; }
+.box { position: absolute; width: 380px; height: 200px; background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 24px 26px; }
+.box b { display: block; font-size: 28px; color: var(--sun); margin-bottom: 12px; }
+.box span { font-size: 23px; line-height: 1.42; display: block; }
+.l { left: 44px; } .r { right: 44px; } .t { top: 56px; } .d { bottom: 56px; }
+.last { background: var(--cream); border-color: var(--cream); color: #12302f; } .last b { color: #a34a08; }
+svg { position: absolute; inset: 0; }
+text { font: 600 23px "Cascadia Code"; fill: var(--mint); }
+</style>
+<div class="card">
+<div class="box l t"><b>Ваша программа</b><span>aiofunpay раз в 5 секунд спрашивает: «есть новое?»</span></div>
+<div class="box r t"><b>Runner</b><span>FunPay отвечает «да» или «нет». Если «нет», спросим снова</span></div>
+<div class="box r d"><b>Лента событий</b><span>aiofunpay читает, что случилось с заказами</span></div>
+<div class="box l d last"><b>Обработчик</b><span>Ваша функция получает event и делает своё дело</span></div>
+<svg width="960" height="600" fill="none" stroke="#8fe3c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M440 156H518M504 142l14 14-14 14"/>
+<path d="M726 272V328M712 314l14 14 14-14"/>
+<path d="M520 444H442M456 430l-14 14 14 14"/>
+<path d="M234 328V272M220 286l14-14 14 14"/>
+<g stroke="none"><text x="748" y="308">да</text><text x="256" y="308">и снова</text></g></svg>
+</div></html>
