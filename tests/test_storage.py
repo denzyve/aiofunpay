@@ -109,7 +109,7 @@ async def test_strange_app_name_stays_inside_folder(user_folder, name) -> None:
 
 async def test_unwritable_folder_gives_one_warning(user_folder, monkeypatch, caplog) -> None:
     blocker = user_folder / "file"
-    blocker.write_text("это файл, а не папка")
+    blocker.write_text("это файл, а не папка", encoding="utf-8")
     monkeypatch.setattr(storage_module, "user_data_dir", lambda: blocker)
     storage = ResumeStorage("MyApp")
     await storage.save(1, "a")
