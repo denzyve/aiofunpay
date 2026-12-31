@@ -27,15 +27,17 @@
 
 ## Установка
 
-Нужен Python 3.11 или новее. На PyPI библиотеки пока нет, поэтому установите её из папки проекта.
-Команды для PowerShell:
+Нужен Python 3.11 или новее. Пока библиотеки нет на PyPI, установите её с GitHub
+(для этого нужен [git](https://git-scm.com)):
 
-```powershell
-py -m venv .venv
+```
+python -m pip install "aiofunpay @ git+https://github.com/denzyve/aiofunpay"
 ```
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[examples]"
+Когда бета-версия выйдет на PyPI, хватит такой команды. Без `--pre` pip может не найти бета-версию:
+
+```
+python -m pip install --pre aiofunpay
 ```
 
 ### Где взять golden_key
@@ -232,6 +234,16 @@ async with asyncio.timeout(40):
 | [quickstart.py](https://github.com/denzyve/aiofunpay/blob/main/examples/quickstart.py) | аккаунт и новые события |
 | [background_worker.py](https://github.com/denzyve/aiofunpay/blob/main/examples/background_worker.py) | события в фоне обычного приложения |
 | [aiogram_bot.py](https://github.com/denzyve/aiofunpay/blob/main/examples/aiogram_bot.py) | Telegram-бот сообщает о продажах |
+
+Чтобы запустить их, скачайте проект и выполните в его папке (команды для PowerShell):
+
+```powershell
+py -m venv .venv
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[examples]"
+```
 
 ```powershell
 .\.venv\Scripts\python.exe examples\quickstart.py
